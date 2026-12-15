@@ -1,0 +1,16 @@
+export const SYRIA_CITIES = [
+  { id: "damascus", name: "دمشق", lat: 33.5138, lng: 36.2765 },
+  { id: "rif-dimashq", name: "ريف دمشق", lat: 33.5716, lng: 36.4039 },
+  { id: "aleppo", name: "حلب", lat: 36.2021, lng: 37.1343 },
+  { id: "homs", name: "حمص", lat: 34.7324, lng: 36.7137 },
+  { id: "hama", name: "حماة", lat: 35.1318, lng: 36.7578 },
+  { id: "latakia", name: "اللاذقية", lat: 35.5317, lng: 35.7915 },
+  { id: "tartus", name: "طرطوس", lat: 34.889, lng: 35.8866 },
+  { id: "idlib", name: "إدلب", lat: 35.9306, lng: 36.6339 },
+  { id: "raqqa", name: "الرقة", lat: 35.9528, lng: 39.0079 },
+  { id: "deir-ez-zor", name: "دير الزور", lat: 35.3359, lng: 40.1408 },
+  { id: "hasakah", name: "الحسكة", lat: 36.5024, lng: 40.7477 },
+  { id: "daraa", name: "درعا", lat: 32.6189, lng: 36.1021 },
+  { id: "suwayda", name: "السويداء", lat: 32.709, lng: 36.5663 },
+  { id: "quneitra", name: "القنيطرة", lat: 33.126, lng: 35.824 },
+];
