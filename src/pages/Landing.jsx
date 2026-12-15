@@ -50,7 +50,7 @@ export default function Landing() {
           borderColor: "divider",
         }}
       >
-        <Toolbar sx={{ gap: 1 }}>
+        {/* <Toolbar sx={{ gap: 1 }}>
           <Box
             sx={{
               display: "flex",
@@ -71,6 +71,47 @@ export default function Landing() {
             تسجيل الدخول
           </Button>
           <Button variant="contained" onClick={() => navigate("/signUp")}>
+            إنشاء حساب
+          </Button>
+        </Toolbar> */}
+        <Toolbar sx={{ gap: 1 }}>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: 1,
+              color: "primary.main",
+            }}
+          >
+            <MenuBookIcon />
+            <Typography
+              variant="h6"
+              sx={{
+                fontWeight: 700,
+                whiteSpace: "nowrap",
+                fontSize: { xs: 16, sm: 20 },
+              }}
+            >
+              منصة الحفظ
+            </Typography>
+          </Box>
+
+          <Box sx={{ flexGrow: 1 }} />
+
+          <Button
+            size="small"
+            variant="outlined"
+            onClick={() => navigate("/login")}
+            sx={{ whiteSpace: "nowrap", minWidth: 0, px: { xs: 1.5, sm: 2 } }}
+          >
+            تسجيل الدخول
+          </Button>
+          <Button
+            size="small"
+            variant="contained"
+            onClick={() => navigate("/signup")}
+            sx={{ whiteSpace: "nowrap", minWidth: 0, px: { xs: 1.5, sm: 2 } }}
+          >
             إنشاء حساب
           </Button>
         </Toolbar>

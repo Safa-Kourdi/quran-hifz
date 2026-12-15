@@ -100,9 +100,20 @@ export default function Layout() {
         overflowX: "hidden",
       }}
     >
-      {clipped ? (
+      {/* {clipped ? (
         <Toolbar />
       ) : (
+        <Box sx={{ p: 2.5, pt:10 }}>
+          <Typography sx={{ fontWeight: 700, fontSize: 18, color: "#fff" }}>
+            منصة الحفظ
+          </Typography>
+          <Typography sx={{ color: "secondary.main", fontSize: 13 }}>
+            {displayName + " · " + (roleNames[profile?.role] || "")}
+          </Typography>
+        </Box>
+      )} */}
+      <Toolbar />
+      {!clipped && (
         <Box sx={{ p: 2.5 }}>
           <Typography sx={{ fontWeight: 700, fontSize: 18, color: "#fff" }}>
             منصة الحفظ
