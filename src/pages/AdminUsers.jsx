@@ -6,9 +6,10 @@ import {
   doc,
   updateDoc,
   deleteDoc,
-  getDoc,
+  getDocs,
   query,
   where,
+  writeBatch,
 } from "firebase/firestore";
 import {
   Box,
@@ -70,19 +71,22 @@ export default function AdminUsers() {
   }, []);
 
   const list = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const term = search.trim().toLowerCase();
     return (users || [])
       .filter((u) => filter === "all" || u.role === filter)
       .filter(
         (u) =>
-          !q ||
-          (u.name || "")
+          !term ||
+          String(u.name || "")
             .toLowerCase()
-            .includes(q)(u.email || "")
+            .includes(term) ||
+          String(u.email || "")
             .toLowerCase()
-            .includes(q),
+            .includes(term),
       )
-      .sort((a, b) => (a.name || "").localeCompare(b.name || "", "ar"));
+      .sort((a, b) =>
+        String(a.name || "").localeCompare(String(b.name || ""), "ar"),
+      );
   }, [users, search, filter]);
 
   const changeRole = async (u, role) => {
@@ -109,7 +113,29 @@ export default function AdminUsers() {
           );
           return;
         }
+
+        const [ws, rs] = await Promise.all([
+          getDocs(
+            query(
+              collection(db, "wirds"),
+              where("teacherId", "==", u.id),
+              where("status", "==", "active"),
+            ),
+          ),
+          getDocs(
+            query(
+              collection(db, "recitations"),
+              where("teacherId", "==", u.id),
+              where("status", "==", "pending"),
+            ),
+          ),
+        ]);
+        const batch = writeBatch(db);
+        ws.forEach((d) => batch.update(d.ref, { status: "cancelled" }));
+        rs.forEach((d) => batch.delete(d.ref));
+        await batch.commit();
       }
+
       await deleteDoc(doc(db, "users", u.id));
       showSnackbar("تم حذف المستخدم", "success");
       setToDelete(null);
@@ -119,7 +145,6 @@ export default function AdminUsers() {
       setDeleting(false);
     }
   };
-
   if (!users) {
     return (
       <Box sx={{ display: "flex", justifyContent: "center", mt: 8 }}>
