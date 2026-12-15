@@ -77,7 +77,7 @@ export default function App() {
         {/* طالب + معلّم */}
         <Route
           path="/adhkar"
-          element={only(["student", "teacher"], <Adhkar />)}
+          element={only(["student", "teacher", "admin"], <Adhkar />)}
         />
 
         {/* معلّم */}
